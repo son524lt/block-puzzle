@@ -72,6 +72,15 @@ body.inBin .hint-slot>[data-i18n="hint.fill"],body:not(.inBin) .hint-slot>[data-
 #cutBtn[aria-pressed=true]{background:#ffe6da;border-color:#ff8a5c;color:#c2452c;box-shadow:0 2px 0 #ff8a5c}
 #cutBtn:disabled{opacity:.35}
 #cutBtn.nudge{animation:nudge .9s ease-in-out infinite}
+#addCutBtn {
+    border: 1.5px solid #ead2b0;
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: 800;
+    color: #8a5a3a;
+    cursor: pointer;
+}
 @keyframes nudge{0%,100%{transform:none}50%{transform:scale(1.12)}}
 #helpBtn{border:1.5px solid #ead2b0;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;
   font-size:14px;color:#8a5a3a;box-shadow:0 2px 0 #ead2b0}
@@ -8041,6 +8050,16 @@ $('#helpBtn').addEventListener('click', () => {
   if (h && h.kind === 'stuck') { say(G.rescue ? 'rescue.stuck' : 'hint.stuck', true, 3.2); $('#redoBtn').classList.add('nudge'); SND.nope(); return; }
   if (h && h.kind === 'unknown') { say('hint.unknown', true); return; }
   G.guide = h; if (G.guide) { showGuide(); SND.ui(); } say();
+});
+$('#addCutBtn').addEventListener('click', () => {
+    if (G.mode !== 'play') return;
+
+    G.cutsLeft++;
+    G.cutsTotal++;
+
+    cutUI();
+    controls();
+    updateDoom();
 });
 $('#cutBtn').addEventListener('click', () => {
   SND.unlock();
